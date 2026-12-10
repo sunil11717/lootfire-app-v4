@@ -1,287 +1,672 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LootFire - Stream Claim & Redeem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ArenaPulse Live — Free Fire & Group League</title>
   <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #ff5722;
+      --accent-2: #00d285;
+      --border: rgba(255, 255, 255, 0.09);
+      --warn: #ffb020;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
       margin: 0;
-      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 32px;
     }
-    .card {
-      max-width: 420px;
-      margin: 20px auto;
-      background: #1e293b;
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
     }
-    h2 {
-      margin-top: 0;
-      color: #38bdf8;
-    }
-    h3 {
-      margin: 0 0 10px;
+
+    .brand {
+      font-weight: 800;
       font-size: 16px;
-      color: #e2e8f0;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .balance-box {
-      background: #0f172a;
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .age-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(0, 210, 133, 0.14);
+      color: var(--accent-2);
+    }
+
+    .age-btn.off {
+      background: rgba(255, 176, 32, 0.14);
+      color: var(--warn);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      border: 1px solid #334155;
+      margin-bottom: 12px;
     }
-    .coins {
-      font-size: 28px;
-      font-weight: bold;
-      color: #facc15;
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .section {
-      background: #0f172a;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      margin-bottom: 14px;
-    }
-    label {
-      display: block;
-      margin-bottom: 6px;
+
+    .muted {
+      color: var(--muted);
       font-size: 13px;
-      color: #cbd5e1;
     }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .row > * {
+      flex: 1;
+      min-width: 0;
+    }
+
     input {
       width: 100%;
-      box-sizing: border-box;
-      padding: 11px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-    button {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .claim-btn {
-      background: #38bdf8;
-      color: #082f49;
-    }
-    .redeem-btn {
-      background: #22c55e;
-      color: #052e16;
-    }
-    button:disabled {
-      background: #64748b;
-      color: #e2e8f0;
-      cursor: not-allowed;
-    }
-    .status {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 8px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 14px;
-      display: none;
+      outline: none;
     }
-    .status.ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid #22c55e;
-      color: #86efac;
+
+    input:focus {
+      border-color: var(--accent);
     }
-    .status.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid #ef4444;
-      color: #fca5a5;
+
+    button.btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+      margin-top: 8px;
+    }
+
+    button.btn.secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button.btn.green {
+      background: var(--accent-2);
+      color: #062116;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070a0f;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .checkin-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .league-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .rank.top1 {
+      background: rgba(255, 87, 34, 0.25);
+      color: #ff8a65;
+    }
+
+    .rank.win10 {
+      background: rgba(0, 210, 133, 0.18);
+      color: var(--accent-2);
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 210, 133, 0.15);
+      color: var(--accent-2);
+    }
+
+    .tag.champ {
+      background: rgba(255, 87, 34, 0.22);
+      color: #ff9472;
+    }
+
+    ul.rules {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    ul.rules li {
+      margin-bottom: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>LootFire Rewards</h2>
-    <div class="balance-box">
-      <div>Available Coins (User: <strong>user_01</strong>)</div>
-      <div class="coins" id="coinBalance">Loading...</div>
-      <small style="color:#94a3b8;">5,000 Coins = ₹80 Free Fire Diamonds Pack</small>
-    </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">ArenaPulse <span>Live</span></div>
+      <div class="badges">
+        <div class="pill" id="coinsBadge">🪙 250</div>
+        <div class="pill" id="ticketsBadge">🎟️ 5/10</div>
+        <button class="age-btn" id="ageToggle" type="button">18+ OK</button>
+      </div>
+    </header>
 
-    <div class="section">
-      <h3>Live Stream Claim Code</h3>
-      <label for="streamCode">Enter Stream Code (Test Code: LIVE500)</label>
-      <input type="text" id="streamCode" placeholder="e.g. LIVE500" />
-      <button id="claimBtn" class="claim-btn">Claim +500 Coins</button>
-    </div>
+    <!-- YouTube Live Section -->
+    <section class="card">
+      <div class="card-title">
+        <span>📺 YouTube Live Match Stream</span>
+        <span class="tag" id="streamStatus">READY</span>
+      </div>
+      <div class="muted">
+        Mee YouTube channel live link or video link paste chesi stream load cheyandi (Test kosam Unlisted live kuda vadavachhu).
+      </div>
+      <div class="row">
+        <input id="ytInput" type="text" placeholder="Paste YouTube Live / Watch URL or Video ID" />
+      </div>
+      <div class="row">
+        <button class="btn" id="loadStreamBtn" type="button">Load Stream</button>
+        <button class="btn secondary" id="clearStreamBtn" type="button">Clear</button>
+      </div>
+      <div class="video-box" id="videoBox">
+        <div class="muted">
+          Stream inka load avvaledhu. Paina YouTube link petti <strong>Load Stream</strong> nokkandi.
+        </div>
+      </div>
+    </section>
 
-    <div class="section">
-      <h3>Redeem Coins</h3>
-      <label for="ffUid">Enter Free Fire UID</label>
-      <input type="text" id="ffUid" placeholder="e.g. 1234567890" inputmode="numeric" />
-      <button id="redeemBtn" class="redeem-btn">Redeem 5,000 Coins</button>
-    </div>
+    <!-- Free Fire Custom Room Check-In -->
+    <section class="card">
+      <div class="card-title">
+        <span>🔥 Free Fire Room Check-In</span>
+        <span class="pill" id="roomBadge">Not Checked-In</span>
+      </div>
+      <div class="muted">
+        Match start ayye mundu Room ID, Password, mariyu mee IGN enter chesi ticket (1) use chesi join avvandi.
+      </div>
+      <div class="row">
+        <input id="ignInput" type="text" placeholder="Player IGN (e.g. SunilFF)" />
+        <input id="roomIdInput" type="text" placeholder="Room ID" />
+      </div>
+      <div class="row">
+        <input id="roomPassInput" type="text" placeholder="Room Password" />
+      </div>
+      <div class="row">
+        <button class="btn green" id="joinRoomBtn" type="button">Check-In & Use 1 Ticket</button>
+        <button class="btn secondary" id="claimTicketBtn" type="button">+1 Ticket (Max 10)</button>
+      </div>
+      <div class="checkin-box" id="checkinSummary">
+        Inka check-in avvaledhu. Test kosam <strong>+1 Ticket</strong> nokki try cheyandi.
+      </div>
+    </section>
 
-    <div id="statusMsg" class="status"></div>
+    <!-- Match Winner & Group League (Minimum 10 Winners) -->
+    <section class="card">
+      <div class="card-title">
+        <span>🏆 Match Winner & Group League</span>
+        <span class="tag">Min 10 Winners</span>
+      </div>
+      <div class="muted">
+        Okkarike kakunda <strong>1st Match Winner</strong> tho patu <strong>Group League lo minimum 10 players</strong> ki reward vellela setup chesam.
+      </div>
+      <div class="row">
+        <input id="newPlayerInput" type="text" placeholder="Add friend/family IGN to test league" />
+        <button class="btn secondary" id="addPlayerBtn" type="button" style="margin-top:0; max-width:110px;">+ Add</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="simMatchBtn" type="button">Simulate Match Result</button>
+        <button class="btn secondary" id="resetDataBtn" type="button">Reset Test Data</button>
+      </div>
+      <div class="league-list" id="leagueList"></div>
+    </section>
+
+    <!-- Rules -->
+    <section class="card">
+      <div class="card-title">
+        <span>📜 Rules & Test Guide</span>
+      </div>
+      <ul class="rules">
+        <li><strong>Age Check:</strong> 18+ toggle enabled unte ne check-in mariyu league rewards active ga untayi.</li>
+        <li><strong>Ticket Cap:</strong> Maximum <strong>10 tickets</strong> varaku collect chesukovachhu; room check-in ki 1 ticket avasaram.</li>
+        <li><strong>Match Winner + Group League:</strong> Match winner ki special top reward untundhi; migilina league standings lo <strong>minimum 10 members</strong> ki rewards split avthayi.</li>
+        <li><strong>Local Test Storage:</strong> Mee phone browser (`localStorage`) lo data save avthundhi — friends & family tho test cheyadaniki ready.</li>
+      </ul>
+    </section>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import {
-      getFirestore,
-      doc,
-      collection,
-      onSnapshot,
-      runTransaction,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+  <div class="toast" id="toast"></div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDI2XbxQtUvulnHxEhA4T_oD5CmPNNG_4M",
-      authDomain: "lootfire-4de29.firebaseapp.com",
-      projectId: "lootfire-4de29",
-      storageBucket: "lootfire-4de29.firebasestorage.app",
-      messagingSenderId: "1030448562970",
-      appId: "1:1030448562970:web:3272f94e71bdc5b04f62a3",
-      measurementId: "G-CYE33RF6JS"
+  <script>
+    const STORAGE_KEY = "arenapulse_live_v1";
+    const MAX_TICKETS = 10;
+
+    const defaultPlayers = [
+      { name: "Sunil_FF", pts: 145 },
+      { name: "Karthik_OP", pts: 132 },
+      { name: "Raju_Rush", pts: 120 },
+      { name: "Praveen_99", pts: 112 },
+      { name: "Dinesh_YT", pts: 104 },
+      { name: "Vamsi_Pro", pts: 96 },
+      { name: "Charan_X", pts: 88 },
+      { name: "Mahesh_IN", pts: 81 },
+      { name: "Suresh_77", pts: 74 },
+      { name: "Tarun_Ace", pts: 68 },
+      { name: "Nikhil_V", pts: 59 },
+      { name: "Harsha_K", pts: 51 }
+    ];
+
+    const defaultState = {
+      coins: 250,
+      tickets: 5,
+      ageOk: true,
+      ytUrl: "",
+      checkin: null,
+      players: defaultPlayers
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    let state = loadState();
 
-    const USER_ID = "user_01";
-    const REDEEM_COST = 5000;
-    const VALID_STREAM_CODES = {
-      "LIVE500": 500
-    };
-
-    const coinBalanceEl = document.getElementById("coinBalance");
-    const streamCodeEl = document.getElementById("streamCode");
-    const claimBtn = document.getElementById("claimBtn");
-    const ffUidEl = document.getElementById("ffUid");
-    const redeemBtn = document.getElementById("redeemBtn");
-    const statusMsg = document.getElementById("statusMsg");
-
-    const userRef = doc(db, "users", USER_ID);
-
-    function showStatus(text, isError = false) {
-      statusMsg.textContent = text;
-      statusMsg.className = "status " + (isError ? "err" : "ok");
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          players: Array.isArray(parsed.players) && parsed.players.length >= 10
+            ? parsed.players
+            : structuredClone(defaultPlayers)
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
 
-    onSnapshot(userRef, (snap) => {
-      if (snap.exists()) {
-        const coins = Number(snap.data().coins ?? 0);
-        coinBalanceEl.textContent = coins.toLocaleString() + " Coins";
-        redeemBtn.disabled = coins < REDEEM_COST;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function extractYouTubeId(urlOrId) {
+      if (!urlOrId) return "";
+      const clean = urlOrId.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/live\/|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = clean.match(re);
+        if (m && m[1]) return m[1];
+      }
+      return "";
+    }
+
+    function renderStream() {
+      const box = document.getElementById("videoBox");
+      const status = document.getElementById("streamStatus");
+      const input = document.getElementById("ytInput");
+      if (state.ytUrl && !input.value) input.value = state.ytUrl;
+
+      const vid = extractYouTubeId(state.ytUrl);
+      if (!vid) {
+        status.textContent = "READY";
+        box.innerHTML = `<div class="muted">Stream inka load avvaledhu. Paina YouTube link petti <strong>Load Stream</strong> nokkandi.</div>`;
+        return;
+      }
+
+      status.textContent = "LIVE EMBED";
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=0&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function renderLeague() {
+      const list = document.getElementById("leagueList");
+      const sorted = [...state.players].sort((a, b) => b.pts - a.pts);
+
+      // Match winner + at least 10 winners (total >= 10, with rank 1 as Match Winner and top 10 in winners pool)
+      const winnerCount = Math.max(10, Math.min(sorted.length, 10));
+
+      list.innerHTML = sorted.map((p, idx) => {
+        const rank = idx + 1;
+        const isMatchWinner = rank === 1;
+        const isWinner = rank <= winnerCount;
+        const rewardCoins = isMatchWinner ? 120 : isWinner ? 40 : 0;
+
+        let badgeHtml = `<span class="muted">League</span>`;
+        if (isMatchWinner) {
+          badgeHtml = `<span class="tag champ">Match Winner +${rewardCoins}</span>`;
+        } else if (isWinner) {
+          badgeHtml = `<span class="tag">Winner +${rewardCoins}</span>`;
+        }
+
+        return `
+          <div class="player-item">
+            <div class="player-left">
+              <span class="rank ${isMatchWinner ? "top1" : isWinner ? "win10" : ""}">#${rank}</span>
+              <div>
+                <div>${escapeHtml(p.name)}</div>
+                <div class="muted">${p.pts} pts</div>
+              </div>
+            </div>
+            <div>${badgeHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      document.getElementById("coinsBadge").textContent = `🪙 ${state.coins}`;
+      document.getElementById("ticketsBadge").textContent = `🎟️ ${state.tickets}/${MAX_TICKETS}`;
+
+      const ageBtn = document.getElementById("ageToggle");
+      if (state.ageOk) {
+        ageBtn.textContent = "18+ OK";
+        ageBtn.classList.remove("off");
       } else {
-        coinBalanceEl.textContent = "0 Coins";
-        redeemBtn.disabled = true;
+        ageBtn.textContent = "18+ OFF";
+        ageBtn.classList.add("off");
       }
-    }, (err) => {
-      showStatus("Failed to load balance: " + err.message, true);
+
+      const roomBadge = document.getElementById("roomBadge");
+      const summary = document.getElementById("checkinSummary");
+      if (state.checkin) {
+        roomBadge.textContent = "Checked-In";
+        summary.innerHTML = `<strong>IGN:</strong> ${escapeHtml(state.checkin.ign)} · <strong>Room:</strong> ${escapeHtml(state.checkin.roomId)} · <strong>Pass:</strong> ${escapeHtml(state.checkin.roomPass)}`;
+      } else {
+        roomBadge.textContent = "Not Checked-In";
+        summary.innerHTML = `Inka check-in avvaledhu. Test kosam <strong>+1 Ticket</strong> nokki try cheyandi.`;
+      }
+
+      renderStream();
+      renderLeague();
+      saveState();
+    }
+
+    document.getElementById("ageToggle").addEventListener("click", () => {
+      state.ageOk = !state.ageOk;
+      render();
+      showToast(state.ageOk ? "18+ verification ON" : "18+ verification OFF");
     });
 
-    claimBtn.addEventListener("click", async () => {
-      const code = streamCodeEl.value.trim().toUpperCase();
-      const bonus = VALID_STREAM_CODES[code];
+    document.getElementById("loadStreamBtn").addEventListener("click", () => {
+      const val = document.getElementById("ytInput").value.trim();
+      const vid = extractYouTubeId(val);
+      if (!vid) {
+        showToast("Valid YouTube Live/Watch link or ID enter cheyandi");
+        return;
+      }
+      state.ytUrl = val;
+      render();
+      showToast("YouTube stream load ayyindhi");
+    });
 
-      if (!bonus) {
-        showStatus("Invalid stream code. Test kosam LIVE500 try cheyandi.", true);
+    document.getElementById("clearStreamBtn").addEventListener("click", () => {
+      state.ytUrl = "";
+      document.getElementById("ytInput").value = "";
+      render();
+      showToast("Stream clear chesam");
+    });
+
+    document.getElementById("claimTicketBtn").addEventListener("click", () => {
+      if (state.tickets >= MAX_TICKETS) {
+        showToast("Tickets already full (10/10)");
+        return;
+      }
+      state.tickets += 1;
+      render();
+      showToast("+1 Ticket add ayyindhi");
+    });
+
+    document.getElementById("joinRoomBtn").addEventListener("click", () => {
+      if (!state.ageOk) {
+        showToast("Mundu 18+ OK enable cheyandi");
+        return;
+      }
+      const ign = document.getElementById("ignInput").value.trim();
+      const roomId = document.getElementById("roomIdInput").value.trim();
+      const roomPass = document.getElementById("roomPassInput").value.trim();
+
+      if (!ign || !roomId || !roomPass) {
+        showToast("IGN, Room ID, Room Password anni fill cheyandi");
+        return;
+      }
+      if (state.tickets <= 0) {
+        showToast("Tickets levu! +1 Ticket nokkandi");
         return;
       }
 
-      claimBtn.disabled = true;
-      showStatus("Verifying stream code...", false);
+      state.tickets -= 1;
+      state.checkin = { ign, roomId, roomPass };
 
-      try {
-        await runTransaction(db, async (transaction) => {
-          const claimDocId = `${USER_ID}_${code}`;
-          const claimRef = doc(db, "streamClaims", claimDocId);
-          const claimSnap = await transaction.get(claimRef);
-
-          if (claimSnap.exists()) {
-            throw new Error("Ee stream code already claim chesaru.");
-          }
-
-          const userSnap = await transaction.get(userRef);
-          if (!userSnap.exists()) {
-            throw new Error("User document not found.");
-          }
-
-          const currentCoins = Number(userSnap.data().coins ?? 0);
-          transaction.update(userRef, { coins: currentCoins + bonus });
-
-          transaction.set(claimRef, {
-            userId: USER_ID,
-            code: code,
-            coinsAdded: bonus,
-            claimedAt: serverTimestamp()
-          });
-        });
-
-        streamCodeEl.value = "";
-        showStatus(`Success! ${bonus} coins mee balance lo add ayyayi.`, false);
-      } catch (err) {
-        showStatus("Claim error: " + err.message, true);
-      } finally {
-        claimBtn.disabled = false;
+      if (!state.players.some(p => p.name.toLowerCase() === ign.toLowerCase())) {
+        state.players.push({ name: ign, pts: 60 });
       }
+
+      render();
+      showToast("Room check-in complete (1 Ticket used)");
     });
 
-    redeemBtn.addEventListener("click", async () => {
-      const uid = ffUidEl.value.trim();
-      if (!/^\d{5,15}$/.test(uid)) {
-        showStatus("Valid Free Fire UID enter cheyandi (5 to 15 digits).", true);
+    document.getElementById("addPlayerBtn").addEventListener("click", () => {
+      const input = document.getElementById("newPlayerInput");
+      const name = input.value.trim();
+      if (!name) {
+        showToast("Player name enter cheyandi");
         return;
       }
-
-      redeemBtn.disabled = true;
-      showStatus("Processing redemption...", false);
-
-      try {
-        await runTransaction(db, async (transaction) => {
-          const userSnap = await transaction.get(userRef);
-          if (!userSnap.exists()) {
-            throw new Error("User document not found.");
-          }
-
-          const currentCoins = Number(userSnap.data().coins ?? 0);
-          if (currentCoins < REDEEM_COST) {
-            throw new Error("Insufficient coins. Minimum 5,000 coins kavali.");
-          }
-
-          const newCoins = currentCoins - REDEEM_COST;
-          transaction.update(userRef, { coins: newCoins });
-
-          const newReqRef = doc(collection(db, "redemptions"));
-          transaction.set(newReqRef, {
-            userId: USER_ID,
-            ffUid: uid,
-            coinsSpent: REDEEM_COST,
-            rewardValueInr: 80,
-            status: "pending",
-            createdAt: serverTimestamp()
-          });
-        });
-
-        ffUidEl.value = "";
-        showStatus("Request submitted! Admin approval tarvatha Free Fire UID ki diamonds send chestaru.", false);
-      } catch (err) {
-        showStatus("Error: " + err.message, true);
-      } finally {
-        redeemBtn.disabled = false;
-      }
+      state.players.push({ name, pts: 50 + Math.floor(Math.random() * 50) });
+      input.value = "";
+      render();
+      showToast(`${name} league lo add ayyaru`);
     });
+
+    document.getElementById("simMatchBtn").addEventListener("click", () => {
+      if (!state.ageOk) {
+        showToast("Mundu 18+ OK enable cheyandi");
+        return;
+      }
+      state.players = state.players.map(p => ({
+        ...p,
+        pts: p.pts + Math.floor(Math.random() * 45)
+      }));
+      const sorted = [...state.players].sort((a, b) => b.pts - a.pts);
+      const top1 = sorted[0];
+
+      if (state.checkin && state.checkin.ign.toLowerCase() === top1.name.toLowerCase()) {
+        state.coins += 120;
+      } else if (state.checkin && sorted.slice(0, 10).some(x => x.name.toLowerCase() === state.checkin.ign.toLowerCase())) {
+        state.coins += 40;
+      }
+
+      render();
+      showToast(`Match result update! 1st: ${top1.name} (Top 10 winners active)`);
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      state = structuredClone(defaultState);
+      document.getElementById("ytInput").value = "";
+      document.getElementById("ignInput").value = "";
+      document.getElementById("roomIdInput").value = "";
+      document.getElementById("roomPassInput").value = "";
+      render();
+      showToast("Test data reset ayyindhi");
+    });
+
+    render();
   </script>
 </body>
 </html>
